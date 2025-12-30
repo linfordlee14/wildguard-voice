@@ -1,0 +1,261 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 142.1 76.2% 36.3%;
+    --primary-foreground: 355.7 100% 97.3%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 142.1 76.2% 36.3%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 142.1 70.6% 45.3%;
+    --primary-foreground: 144.9 80.4% 10%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 142.1 76.2% 36.3%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Accessibility improvements */
+@layer utilities {
+  /* Screen reader only content */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Show screen reader content when focused */
+  .focus-within\:not-sr-only:focus-within {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: inherit;
+    margin: inherit;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+
+  /* High contrast focus indicators */
+  .focus-visible\:ring-high-contrast:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 2px;
+  }
+
+  /* Ensure minimum touch target size on mobile */
+  @media (max-width: 768px) {
+    .touch-target {
+      min-height: 44px;
+      min-width: 44px;
+    }
+    
+    /* Add appropriate spacing between touch targets */
+    .touch-target + .touch-target {
+      margin-left: 8px;
+    }
+    
+    /* Ensure touch targets in flex containers have proper spacing */
+    .flex .touch-target:not(:last-child) {
+      margin-right: 8px;
+    }
+    
+    /* Ensure touch targets in grid containers have proper spacing */
+    .grid .touch-target {
+      margin: 4px;
+    }
+    
+    /* Special spacing for button groups */
+    .space-x-2 .touch-target + .touch-target,
+    .gap-2 .touch-target + .touch-target {
+      margin-left: 8px;
+    }
+    
+    /* Ensure proper spacing in navigation */
+    nav .touch-target + .touch-target {
+      margin-left: 8px;
+    }
+  }
+
+  /* Apply touch target sizing to all interactive elements on mobile */
+  @media (max-width: 768px) {
+    button, 
+    [role="button"], 
+    input[type="button"], 
+    input[type="submit"], 
+    input[type="reset"],
+    [tabindex="0"]:not([role="status"]):not([role="img"]):not([aria-hidden="true"]) {
+      min-height: 44px;
+      min-width: 44px;
+    }
+    
+    /* Exception for text inputs and textareas - only minimum height */
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="search"],
+    textarea,
+    select {
+      min-height: 44px;
+      min-width: auto;
+    }
+  }
+
+  /* High contrast color combinations for accessibility */
+  .text-contrast-high {
+    color: #ffffff;
+  }
+  
+  .text-contrast-medium {
+    color: #e5e7eb; /* gray-200 - 4.5:1 contrast on dark backgrounds */
+  }
+  
+  .text-contrast-low {
+    color: #d1d5db; /* gray-300 - 3:1 contrast for large text */
+  }
+
+  /* Improved button contrast */
+  .btn-primary-accessible {
+    background-color: #059669; /* emerald-600 with better contrast */
+    color: #ffffff;
+  }
+  
+  .btn-primary-accessible:hover {
+    background-color: #047857; /* emerald-700 */
+  }
+  
+  .btn-secondary-accessible {
+    background-color: #374151; /* gray-700 with better contrast */
+    color: #ffffff;
+    border: 1px solid #6b7280; /* gray-500 */
+  }
+  
+  .btn-secondary-accessible:hover {
+    background-color: #4b5563; /* gray-600 */
+  }
+
+  /* Improved status colors with better contrast */
+  .status-success {
+    background-color: #065f46; /* emerald-800 */
+    color: #d1fae5; /* emerald-100 */
+  }
+  
+  .status-warning {
+    background-color: #92400e; /* amber-800 */
+    color: #fef3c7; /* amber-100 */
+  }
+  
+  .status-error {
+    background-color: #991b1b; /* red-800 */
+    color: #fecaca; /* red-200 */
+  }
+  
+  .status-info {
+    background-color: #1e40af; /* blue-800 */
+    color: #dbeafe; /* blue-100 */
+  }
+
+  /* Improved threat level colors */
+  .threat-low {
+    color: #10b981; /* emerald-500 - good contrast on dark */
+  }
+  
+  .threat-medium {
+    color: #f59e0b; /* amber-500 - good contrast on dark */
+  }
+  
+  .threat-high {
+    color: #ef4444; /* red-500 - good contrast on dark */
+  }
+
+  /* Accessible link colors */
+  .link-accessible {
+    color: #60a5fa; /* blue-400 - good contrast on dark backgrounds */
+    text-decoration: underline;
+  }
+  
+  .link-accessible:hover {
+    color: #93c5fd; /* blue-300 */
+  }
+  
+  .link-accessible:focus {
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+  }
+}
+
+/* Custom animations for voice status indicators */
+@keyframes soundwave {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-soundwave {
+  animation: soundwave 0.8s ease-in-out infinite;
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse,
+  .animate-soundwave,
+  .animate-ping {
+    animation: none;
+  }
+  
+  /* Provide alternative indication for reduced motion */
+  .animate-pulse {
+    opacity: 0.8;
+  }
+}
